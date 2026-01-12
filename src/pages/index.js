@@ -4,8 +4,9 @@ import ModalWithForm from "../components/ModalWithForm.js";
 import ModalWithImage from "../components/ModalWithImage.js";
 import UserInfo from "../components/UserInfo.js";
 import Section from "../components/Section.js";
+import { api } from "../utils/api.js";
+import { validationConfig } from "../utils/constants.js";
 import "./index.css"; // Import the main CSS file for the project
-import { initialCards, validationConfig } from "../utils/constants.js";
 
 // Description: This file contains DOM selections, class instance creation, & Event listeners for the Around The U.S. project.
 
@@ -72,14 +73,11 @@ function renderCard(item) {
 // Create a new Section instance
 const cardSection = new Section(
   {
-    items: initialCards,
+    items: [],
     renderer: renderCard,
   },
   ".card__list"
 );
-
-// Render initial cards
-cardSection.renderItems();
 
 // Modal instances
 const profileEditModalInstance = new ModalWithForm(
@@ -103,6 +101,26 @@ const imageModalInstance = new ModalWithImage("#image-modal");
 imageModalInstance.setEventListeners();
 profileEditModalInstance.setEventListeners();
 addCardModalInstance.setEventListeners();
+
+// Call API//
+api
+  .getAppInfo()
+  .then(([userData, cards]) => {
+    // Set user info in the UI
+    userInfo.setUserInfo({
+      name: userData.name,
+      description: userData.about,
+    });
+
+    // If you have an avatar element, update it here
+    // document.querySelector(".profile__image").src = userData.avatar;
+
+    // Render cards from the server
+    cardSection.renderItems(cards);
+  })
+  .catch((err) => {
+    console.error(err);
+  });
 
 // Image modal preview handler
 function handlePreviewImage(cardInstance) {

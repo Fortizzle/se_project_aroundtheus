@@ -23,6 +23,13 @@ module.exports = {
     open: true,
     liveReload: true,
     hot: false,
+    proxy: {
+      "/v1": {
+        target: "https://around-api.en.tripleten-services.com",
+        changeOrigin: true,
+        secure: false,
+      },
+    },
   },
   target: ["web", "es5"],
   module: {

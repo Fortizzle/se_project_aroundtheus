@@ -77,7 +77,7 @@ class Api {
 }
 
 const api = new Api({
-  baseUrl: "https://around-api.en.tripleten-services.com/v1",
+  baseUrl: "/v1",
   headers: {
     authorization: "e08a3b1a-7d36-42dd-bf7a-94ce233ceb89",
     "Content-Type": "application/json",

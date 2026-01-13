@@ -60,16 +60,21 @@ const enableValidation = (config) => {
 
 // Card creation with event listeners
 function getCardElement(data) {
-  const card = new Card(data, "#card-template", handlePreviewImage);
+  const normalizedData = {
+    ...data,
+    name: data.name || data.title, // just in case
+    link: data.link || data.image || data.url, // just in case
+  };
+
+  const card = new Card(normalizedData, "#card-template", handlePreviewImage);
   return card.generateCard();
 }
 
 // Render card function
 function renderCard(item) {
-  const cardElement = getCardElement(item);
-  // Add the card into the section using the method
-  cardSection.addItem(cardElement);
+  return getCardElement(item);
 }
+
 // Create a new Section instance
 const cardSection = new Section(
   {
@@ -111,10 +116,6 @@ api
       name: userData.name,
       description: userData.about,
     });
-
-    // If you have an avatar element, update it here
-    // document.querySelector(".profile__image").src = userData.avatar;
-
     // Render cards from the server
     cardSection.renderItems(cards);
   })

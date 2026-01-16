@@ -19,7 +19,7 @@ export default class ModalWithForm extends Modal {
 
   _getInputValues() {
     const formValues = {};
-    inputElements.forEach((input) => {
+    this._inputElements.forEach((input) => {
       formValues[input.name] = input.value;
     });
     return formValues;

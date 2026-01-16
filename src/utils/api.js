@@ -40,8 +40,8 @@ class Api {
     }).then(this._checkResponse);
   }
 
+  // data = { name: "", link: "" }
   createCard(data) {
-    // data = { name: "", link: "" }
     return fetch(`${this._baseUrl}/cards`, {
       method: "POST",
       headers: this._headers,

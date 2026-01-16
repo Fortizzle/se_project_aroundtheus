@@ -17,13 +17,13 @@ const profileEditBtn = document.querySelector("#profile-edit-button");
 const profileEditForm = document.forms["profile-edit-form"];
 const profileTitleInput = profileEditForm.querySelector("#profile-title-input");
 const profileDescInput = profileEditForm.querySelector(
-  "#profile-description-input"
+  "#profile-description-input",
 );
 const profileTitleError = profileEditForm.querySelector(
-  "#profile-title-input-error"
+  "#profile-title-input-error",
 );
 const profileDescError = profileEditForm.querySelector(
-  "#profile-description-input-error"
+  "#profile-description-input-error",
 );
 
 const profileTitleEl = document.querySelector(".profile__title");
@@ -81,25 +81,44 @@ const cardSection = new Section(
     items: [],
     renderer: renderCard,
   },
-  ".card__list"
+  ".card__list",
 );
 
 // Modal instances
 const profileEditModalInstance = new ModalWithForm(
   "#profile-edit-modal",
   (formData) => {
-    userInfo.setUserInfo(formData);
-    profileEditModalInstance.close();
-  }
+    api
+      .updateUserInfo({
+        name: formData.title,
+        about: formData.description,
+      })
+      .then((updatedUser) => {
+        userInfo.setUserInfo({
+          title: updatedUser.name,
+          description: updatedUser.about,
+        });
+
+        profileEditModalInstance.close();
+      })
+      .catch((err) => console.error(err));
+  },
 );
 
 const addCardModalInstance = new ModalWithForm(
   "#add-card-modal",
   (formData) => {
-    renderCard({ name: formData.title, link: formData.link });
-    addCardForm.reset();
-    addCardModalInstance.close();
-  }
+    api
+      .createCard({
+        name: formData.title,
+        link: formData.link,
+      })
+      .then((newCard) => {
+        renderCard(newCard);
+        addCardModalInstance.close();
+      })
+      .catch((err) => console.error(err));
+  },
 );
 
 const imageModalInstance = new ModalWithImage("#image-modal");

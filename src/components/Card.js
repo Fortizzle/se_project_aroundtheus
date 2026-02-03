@@ -1,9 +1,10 @@
 export default class Card {
-  constructor(data, cardSelector, handleImageClick) {
+  constructor(data, cardSelector, handleImageClick, handleDeleteClick) {
     this._name = data.name;
     this._link = data.link;
     this._cardSelector = cardSelector;
     this._handleImageClick = handleImageClick;
+    this._handleDeleteClick = handleDeleteClick;
   }
   _getTemplate() {
     const cardElement = document
@@ -19,8 +20,7 @@ export default class Card {
     });
 
     this._deleteButton.addEventListener("click", () => {
-      this._element.remove();
-      this._element = null; // Clear reference to the removed element
+      this._handleDeleteClick(this);
     });
 
     this._cardImage.addEventListener("click", () => {
@@ -44,5 +44,10 @@ export default class Card {
 
     this._setEventListeners();
     return this._element;
+  }
+
+  removeCard() {
+    this._element.remove();
+    this._element = null;
   }
 }

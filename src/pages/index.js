@@ -39,6 +39,9 @@ const cardLinkError = addCardForm.querySelector("#card-link-input-error");
 const imageModalImage = document.querySelector(".modal__image");
 const imageModalCaption = document.querySelector(".modal__caption");
 
+let selectedCard = null;
+let selectedCardId = null;
+
 // Create UserInfo instance
 const userInfo = new UserInfo({
   nameSelector: ".profile__title",
@@ -126,6 +129,20 @@ imageModalInstance.setEventListeners();
 profileEditModalInstance.setEventListeners();
 addCardModalInstance.setEventListeners();
 
+const deleteCardModalInstance = new ModalWithForm("#delete-card-modal", () => {
+  api
+    .deleteCard(selectedCardId)
+    .then(() => {
+      selectedCard.removeCard();
+      deleteCardModalInstance.close();
+      selectedCard = null;
+      selectedCardId = null;
+    })
+    .catch((err) => console.error(err));
+});
+
+deleteCardModalInstance.setEventListeners();
+
 // Call API//
 api
   .getAppInfo()
@@ -146,6 +163,11 @@ api
 function handlePreviewImage(cardInstance) {
   const { name, link } = cardInstance.getData();
   imageModalInstance.open({ name, link }); // use the class now!
+}
+function handleDeleteClick(cardInstance) {
+  selectedCard = cardInstance;
+  selectedCardId = cardInstance.getId();
+  deleteCardModalInstance.open();
 }
 
 // Initialize page
